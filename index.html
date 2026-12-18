@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="archivo-black.woff" as="font" type="font/woff" crossorigin>
 <style>
-  /* Brand colors and font: My Own Brand\Context\BRAND-IDENTITY.md, "THE LOGO" */
+  /* Brand colors and font: N99Productions\Context\BRAND-IDENTITY.md, "THE LOGO" */
   @font-face {
     font-family: "Archivo Black";
     src: url("archivo-black.woff") format("woff");
@@ -85,7 +85,7 @@
   section { padding: clamp(44px, 7vw, 72px) 0; }
   .apps { padding-top: clamp(30px, 5vw, 48px); }
   .grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 28px; }
-  @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; } .all { align-self: center; justify-self: center; } }
+  @media (min-width: 720px) { .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px; } .all { grid-column: 1 / -1; justify-self: center; } }
   .app { display: grid; grid-template-columns: 72px minmax(0, 1fr); column-gap: 16px; align-items: start; height: 100%; padding: 18px 18px 20px; background: var(--paper); border: 3px solid var(--black); box-shadow: 6px 6px 0 var(--black); text-decoration: none; transition: transform .12s ease, box-shadow .12s ease; }
   a.app:hover { transform: translate(-2px, -2px); box-shadow: 9px 9px 0 var(--orange); }
   a.app:active { transform: translate(3px, 3px); box-shadow: 2px 2px 0 var(--black); }
@@ -99,11 +99,22 @@
   .soon { border-style: dashed; box-shadow: none; background: transparent; }
   .soon .chip { margin-top: 0; background: var(--orange); color: var(--black); }
   .soon-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; margin-top: 14px; }
+  .app .soon-row { margin-top: 14px; }
   .soon-row .en { font-size: 14.5px; }
   .all { padding: 6px 0 0 6px; }
   .apps .btn, .videos .btn, .music .btn { box-shadow: 6px 6px 0 var(--orange); }
   .apps .btn:hover, .videos .btn:hover, .music .btn:hover { box-shadow: 9px 9px 0 var(--orange); }
   .apps .btn:active, .videos .btn:active, .music .btn:active { box-shadow: 2px 2px 0 var(--orange); }
+
+  /* 2a. Plan Regio, on orange: the app with its own page */
+  .regio { background: var(--orange); margin-bottom: clamp(30px, 5vw, 48px); padding-top: calc(var(--cut) + clamp(40px, 6vw, 64px)); padding-bottom: calc(var(--cut) + clamp(44px, 7vw, 72px)); clip-path: polygon(0 var(--cut), 100% 0, 100% calc(100% - var(--cut)), 0 100%); }
+  .regio .tag { box-shadow: 7px 7px 0 var(--cream); }
+  .regio .band p.en { color: var(--black); opacity: 1; }
+  .regio .chip { margin-top: 0; background: var(--cream); color: var(--black); }
+  .regio .soon-row { margin-top: 20px; }
+  .regio .soon-row > span:last-child { font-size: 15px; font-weight: 600; }
+  .phone { width: min(100%, 250px); border: 3px solid var(--black); border-radius: 26px; overflow: hidden; box-shadow: 8px 8px 0 var(--cream); background: var(--paper); }
+  .phone img { width: 100%; height: auto; }
 
   /* 3. Music, on black */
   .music { background: var(--black); color: var(--cream); padding-top: calc(var(--cut) + clamp(40px, 6vw, 64px)); padding-bottom: calc(var(--cut) + clamp(44px, 7vw, 72px)); clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%); }
@@ -120,12 +131,13 @@
 
   /* 2b. Videos, on cream: the channels N99 Productions makes */
   .videos { padding-top: 0; }
-  .photo { width: min(100%, 220px); border: 3px solid var(--black); box-shadow: 8px 8px 0 var(--orange); }
+  .photo { width: min(100%, 300px); border: 3px solid var(--black); box-shadow: 8px 8px 0 var(--orange); }
   .photo img { width: 100%; height: auto; }
   .videos .band p.en { color: var(--ink-soft); opacity: 1; }
-  .videos .kicker { margin-top: 6px; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .band .kicker { margin-top: 6px; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
   .videos .kicker [lang="en"] { color: var(--ink-soft); }
-  @media (min-width: 720px) { .videos .band { grid-template-columns: 220px 1fr; } }
+  .videos .band .note { margin-top: 16px; font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); }
+  .videos .band .note [lang="en"] { display: block; }
 
   /* 4. Social accounts, on orange */
   .follow { background: var(--orange); margin-top: calc(-1 * var(--cut)); padding-top: calc(var(--cut) + clamp(40px, 6vw, 64px)); padding-bottom: calc(var(--cut) + clamp(48px, 7vw, 76px)); clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%); }
@@ -228,12 +240,21 @@
           <span class="chip">Google Play <svg class="play" aria-hidden="true"><use href="#play"/></svg></span>
         </div>
       </a></li>
-      <li><div class="app soon">
+      <li><a class="app" href="https://play.google.com/store/apps/details?id=com.n99productions.repgradual">
         <img src="icon-repgradual.png" alt="" width="72" height="72">
         <div>
           <h3>RepGradual</h3>
           <p>Un registro de entrenamiento: una repetición más cada semana y, después, más peso.</p>
           <p class="en" lang="en">A training log: one more rep every week, then more weight.</p>
+          <span class="chip">Google Play <svg class="play" aria-hidden="true"><use href="#play"/></svg></span>
+        </div>
+      </a></li>
+      <li><div class="app soon">
+        <img src="icon-girofrase.png" alt="" width="72" height="72">
+        <div>
+          <h3>GiroFrase</h3>
+          <p>Gira la rueda, elige tus letras y adivina la frase escondida.</p>
+          <p class="en" lang="en">Spin the wheel, pick your letters and guess the hidden phrase, in Spanish.</p>
           <p class="soon-row"><span class="chip">Próximamente</span> <span class="en" lang="en">Coming soon</span></p>
         </div>
       </div></li>
@@ -242,19 +263,38 @@
   </div>
 </section>
 
+<section class="regio" id="plan-regio">
+  <div class="wrap">
+    <h2 class="tag">Plan Regio</h2>
+    <div class="band">
+      <div class="phone"><img src="plan-regio.png" alt="La pantalla de planes de Plan Regio, con dos planes de ejemplo: tacos en Barrio Antiguo y correr en el Parque Fundidora" width="540" height="960"></div>
+      <div>
+        <h3>Planes en grupo con gente de Monterrey</h3>
+        <p>Una app para salir en grupo y hacer amigos en el área metropolitana de Monterrey. Alguien propone un plan en un lugar público, otras personas se apuntan y el plan se arma cuando son tres o más. Solo para mayores de 18 años.</p>
+        <p class="en" lang="en">An app for going out in groups and making friends in the Monterrey metropolitan area. Someone proposes a plan in a public place, other people join, and the plan is on once there are three or more. In Spanish, for ages 18 and over.</p>
+        <p class="soon-row"><span class="chip">Próximamente</span> <span>En Google Play <span lang="en">· Coming soon to Google Play</span></span></p>
+        <div class="btns">
+          <a class="btn" href="planregio/"><span>Conoce Plan Regio<small lang="en">Meet the app (in Spanish)</small></span> <svg class="play" aria-hidden="true"><use href="#play"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="videos" id="videos">
   <div class="wrap">
     <h2 class="tag">Videos</h2>
     <div class="band">
-      <div class="photo"><img src="rodo-y-pia.jpg" alt="Rodo, un camioncito amarillo de juguete" width="480" height="480"></div>
+      <div class="photo"><img src="el-admin-manda.jpg" alt="Tito, en su cama en plena calle, mira asustado el cursor gigante de El Admin" width="600" height="600"></div>
       <div>
-        <h3>Rodo y Pía</h3>
-        <p class="kicker">Canal infantil <span lang="en">· Kids' channel</span></p>
-        <p>Un canal en español para niñas y niños de 2 a 5 años. Rodo, un camioncito amarillo, y Pía, una pajarita turquesa, recorren Villa Ruedas y en cada episodio aprenden una sola cosa: un color, un vehículo, un número o una canción. Sin sustos y sin prisas.</p>
-        <p class="en" lang="en">A channel in Spanish for children aged 2 to 5. Rodo, a little yellow van, and Pía, a turquoise bird, travel around Villa Ruedas and learn one thing in each episode: a color, a vehicle, a number or a song. Calm and gentle.</p>
+        <h3>El Admin Manda</h3>
+        <p class="kicker">Serie animada de comedia <span lang="en">· Animated comedy series</span></p>
+        <p>En el Servidor 99 nadie elige a qué jugar. Cada vez que un juego se pone de moda, El Admin convierte todo Villa Lag en ese juego… y los vecinos tienen que sobrevivir a las reglas nuevas. Para adolescentes y adultos.</p>
+        <p class="en" lang="en">On Servidor 99 nobody gets to pick what to play. Every time a game gets popular, El Admin turns all of Villa Lag into that game… and the neighbors have to survive the new rules. In Spanish, for teens and adults.</p>
         <div class="btns">
-          <a class="btn" href="https://www.youtube.com/channel/UCtp6KXCrl1v3KteHCQ-vJnQ">YouTube <svg class="play" aria-hidden="true"><use href="#play"/></svg></a>
+          <a class="btn" href="https://www.youtube.com/@eladminmanda"><span>YouTube<small>@eladminmanda</small></span> <svg class="play" aria-hidden="true"><use href="#play"/></svg></a>
         </div>
+        <p class="note">Serie original hecha en Roblox Studio. No está afiliada, patrocinada ni respaldada por Roblox Corporation. <span lang="en">Original series made in Roblox Studio. Not affiliated with, sponsored or endorsed by Roblox Corporation.</span></p>
       </div>
     </div>
   </div>
@@ -303,6 +343,7 @@
           <li><a href="privacidad-match-party.html">Match Party</a></li>
           <li><a href="privacidad-repgradual.html">RepGradual</a></li>
           <li><a href="privacidad-girofrase.html">GiroFrase</a></li>
+          <li><a href="planregio/privacidad.html">Plan Regio</a></li>
         </ul>
       </div>
       <div>
