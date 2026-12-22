@@ -138,6 +138,11 @@
   .videos .kicker [lang="en"] { color: var(--ink-soft); }
   .videos .band .note { margin-top: 16px; font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); }
   .videos .band .note [lang="en"] { display: block; }
+  .videos .band { grid-template-columns: 1fr; }   /* the banner strip on top, the text under it */
+  .banner { border: 3px solid var(--black); box-shadow: 8px 8px 0 var(--orange); }
+  .banner img { width: 100%; height: auto; }
+  .chan { display: flex; align-items: center; gap: 14px; }
+  .avatar { flex: none; width: clamp(52px, 12vw, 64px); height: auto; border: 3px solid var(--black); border-radius: 50%; }
 
   /* 4. Social accounts, on orange */
   .follow { background: var(--orange); margin-top: calc(-1 * var(--cut)); padding-top: calc(var(--cut) + clamp(40px, 6vw, 64px)); padding-bottom: calc(var(--cut) + clamp(48px, 7vw, 76px)); clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%); }
@@ -285,9 +290,9 @@
   <div class="wrap">
     <h2 class="tag">Videos</h2>
     <div class="band">
-      <div class="photo"><img src="el-admin-manda.jpg" alt="Tito, en su cama en plena calle, mira asustado el cursor gigante de El Admin" width="600" height="600"></div>
+      <div class="banner"><img src="el-admin-manda.jpg" alt="Max, Tito, Nube, los Bots y Doña Lupe en la plaza de Villa Lag, con el cursor de El Admin señalando; a un lado, el lema de la serie: Mismo server. Juego nuevo. Los mismos problemas." width="1543" height="422"></div>
       <div>
-        <h3>El Admin Manda</h3>
+        <div class="chan"><img class="avatar" src="el-admin-manda-avatar.png" alt="" width="192" height="192"><h3>El Admin Manda</h3></div>
         <p class="kicker">Serie animada de comedia <span lang="en">· Animated comedy series</span></p>
         <p>En el Servidor 99 nadie elige a qué jugar. Cada vez que un juego se pone de moda, El Admin convierte todo Villa Lag en ese juego… y los vecinos tienen que sobrevivir a las reglas nuevas. Para adolescentes y adultos.</p>
         <p class="en" lang="en">On Servidor 99 nobody gets to pick what to play. Every time a game gets popular, El Admin turns all of Villa Lag into that game… and the neighbors have to survive the new rules. In Spanish, for teens and adults.</p>
