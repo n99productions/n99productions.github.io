@@ -134,11 +134,12 @@
   .photo { width: min(100%, 300px); border: 3px solid var(--black); box-shadow: 8px 8px 0 var(--orange); }
   .photo img { width: 100%; height: auto; }
   .videos .band p.en { color: var(--ink-soft); opacity: 1; }
-  .band .kicker { margin-top: 6px; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+  .band .kicker { max-width: none; margin-top: 6px; font-size: 14px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
   .videos .kicker [lang="en"] { color: var(--ink-soft); }
   .videos .band .note { margin-top: 16px; font-size: 13.5px; line-height: 1.45; color: var(--ink-soft); }
   .videos .band .note [lang="en"] { display: block; }
   .videos .band { grid-template-columns: 1fr; }   /* the banner strip on top, the text under it */
+  .videos .band + .band { margin-top: clamp(56px, 8vw, 84px); }   /* air between two channels */
   .banner { border: 3px solid var(--black); box-shadow: 8px 8px 0 var(--orange); }
   .banner img { width: 100%; height: auto; }
   .chan { display: flex; align-items: center; gap: 14px; }
@@ -302,6 +303,19 @@
         <p class="note">Serie original hecha en Roblox Studio. No está afiliada, patrocinada ni respaldada por Roblox Corporation. <span lang="en">Original series made in Roblox Studio. Not affiliated with, sponsored or endorsed by Roblox Corporation.</span></p>
       </div>
     </div>
+    <div class="band">
+      <div class="banner"><img src="primer-chunk.jpg" alt="Noé, Uli, Xime y Paz sobre un chunk que flota en el vacío, con un letrero que dice Construyan y una puerta abierta donde se asoma una sombra; abajo, el nombre del canal: Primer Chunk." width="1543" height="422"></div>
+      <div>
+        <div class="chan"><img class="avatar" src="primer-chunk-avatar.png" alt="" width="192" height="192"><h3>Primer Chunk</h3></div>
+        <p class="kicker">Serie de misterio y mitos de Minecraft <span lang="en">· Mystery series and Minecraft myths</span></p>
+        <p>Cuatro amigos, un chunk flotando en el vacío y un letrero que dice: “Construyan”. En cada episodio el mundo crece un chunk… y aparece un problema nuevo, y una pista de quién lo construyó todo. Y en ¿Mito o Real? ponen a prueba los mitos de Minecraft, uno por uno. De 13 años en adelante.</p>
+        <p class="en" lang="en">Four friends, one chunk floating in the void and a sign that says “Build.” In every episode the world grows by one chunk… and there is a new problem, and a clue about who built it all. And in ¿Mito o Real? they put Minecraft myths to the test, one by one. In Spanish, for ages 13 and up.</p>
+        <div class="btns">
+          <a class="btn" href="https://www.youtube.com/@primerchunk"><span>YouTube<small>@primerchunk</small></span> <svg class="play" aria-hidden="true"><use href="#play"/></svg></a>
+        </div>
+        <p class="note">Contenido hecho por fans. No es un producto oficial de Minecraft. No está aprobado por Mojang ni Microsoft, ni asociado con ellos. <span lang="en">Fan-made content. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</span></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -326,10 +340,11 @@
 <section class="follow" id="redes">
   <div class="wrap">
     <h2 class="tag">Síguenos <span lang="en">· Follow us</span></h2>
-    <p class="sub">Videos de las apps y lo que viene. <span lang="en">App videos and what comes next.</span></p>
+    <p class="sub">Videos de las apps, lo que viene y nuestra comunidad en Discord. <span lang="en">App videos, what comes next and our Discord community.</span></p>
     <div class="btns">
       <a class="btn" href="https://www.tiktok.com/@n99productions"><span>TikTok<small>@n99productions</small></span> <svg class="play" aria-hidden="true"><use href="#play"/></svg></a>
       <a class="btn" href="https://www.youtube.com/@n99productions"><span>YouTube<small>@n99productions</small></span> <svg class="play" aria-hidden="true"><use href="#play"/></svg></a>
+      <a class="btn" href="https://discord.gg/ebvbuSPMM2"><span>Discord<small>Únete a la comunidad</small></span> <svg class="play" aria-hidden="true"><use href="#play"/></svg></a>
     </div>
   </div>
 </section>
